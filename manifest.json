@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Ad Skipper — YouTube & Spotify",
+  "version": "1.0.0",
+  "description": "Automatically clicks YouTube's skip-ad button and mutes ads on YouTube and the Spotify Web Player.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["youtube.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://open.spotify.com/*"],
+      "js": ["spotify.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ad Skipper"
+  }
+}
